@@ -1,0 +1,14 @@
+{
+    "mcpServers": {
+        "excel-csv-analyzer": {
+            "command": "uv",
+            "args": [
+                "run",
+                "--directory",
+                "C:\\WORK\\my-mcp-data",
+                "python",
+                "excel_csv_server.py"
+            ]
+        }
+    }
+}
