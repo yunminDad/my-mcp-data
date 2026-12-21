@@ -61,7 +61,7 @@ mcp = FastMCP("LocalExcelCsvAnalyzer")
 
 class ToolResponse(BaseModel):
     """MCP 도구 공통 응답 포맷"""
-    status: Literal["success", "error"]
+    status: Literal["ok", "error"]
     data: dict[str, Any] | None = None
     error_message: str | None = None
 
@@ -199,7 +199,7 @@ def search_data_files(
             timeout_seconds=timeout_seconds,
         )
         return ToolResponse(
-            status="success",
+            status="ok",
             data={"count": len(results), "files": results},
             error_message=None,
         )
@@ -242,7 +242,7 @@ def inspect_data_file(
         )
 
         return ToolResponse(
-            status="success",
+            status="ok",
             data={
                 "file": relative_path,
                 "sheets": sheets,
@@ -317,7 +317,7 @@ def analyze_data(params: AnalyzeDataInput) -> ToolResponse:
                 .reset_index()
             )
             return ToolResponse(
-                status="success",
+                status="ok",
                 data={
                     "mode": "group_aggregation",
                     "group_by": params.group_by,
@@ -334,7 +334,7 @@ def analyze_data(params: AnalyzeDataInput) -> ToolResponse:
 
         summary = json.loads(numeric_df.describe().round(2).to_json(force_ascii=False))
         return ToolResponse(
-            status="success",
+            status="ok",
             data={
                 "mode": "numeric_summary",
                 "summary": summary,
